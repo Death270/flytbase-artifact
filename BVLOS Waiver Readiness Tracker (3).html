@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BVLOS Waiver Readiness Tracker</title>
+<meta name="claude:search" content="A self-assessment checklist for a drone operator's BVLOS Part 107 waiver application, grouped into pilot credentials, Concept of Operations, Hazard and Risk Assessment, and documentation. Shows self-reported documentation coverage, always-visible category gap counts, weakest-category identification with ties handled, a separate list of outstanding items to review, and a TXT export at any completion level. Based on FAA CONOPS and risk-assessment evaluation guidance, with a linked source for its one statistical claim. Not an approval predictor, and not affiliated with any specific company. Resembles a pre-submission compliance checklist or triage intake form.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{
+  --bg:#f7f6f3; --surface:#ffffff; --border:#e4e1da; --text:#262220; --muted:#6b6660;
+  --accent:#b5541f; --accent-soft:#f3e4d8; --good:#3f7d52; --warn:#b5541f; --bad:#a53f3f; --bad-soft:#f3e0e0;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1b1815; --surface:#242019; --border:#3a342c; --text:#efe9e1; --muted:#a39a8e;
+    --accent:#e08a4f; --accent-soft:#3a2a1c; --good:#6fbf85; --warn:#e08a4f; --bad:#e08080; --bad-soft:#3a2424;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1b1815; --surface:#242019; --border:#3a342c; --text:#efe9e1; --muted:#a39a8e;
+  --accent:#e08a4f; --accent-soft:#3a2a1c; --good:#6fbf85; --warn:#e08a4f; --bad:#e08080; --bad-soft:#3a2424;
+  color-scheme: dark;
+}
+*{box-sizing:border-box;}
+html,body{height:100%;}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', serif;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);}
+.wrap{max-width:760px; margin:0 auto; padding:28px 20px 60px;}
+h1{font-size:1.5rem; margin:0 0 4px;}
+.sub{color:var(--muted); font-size:0.92rem; margin:0 0 16px; line-height:1.5;}
+.disclaimer{font-size:0.78rem; color:var(--muted); margin:0 0 20px; line-height:1.5; font-style:italic;}
+.score-card{
+  background:var(--surface); border:1px solid var(--border); border-radius:12px;
+  padding:18px 20px; margin-bottom:16px; display:flex; align-items:center; gap:18px; flex-wrap:wrap;
+}
+.score-num{font-size:2.2rem; font-weight:bold; min-width:84px;}
+.score-bar-track{flex:1; min-width:160px; height:10px; background:var(--accent-soft); border-radius:6px; overflow:hidden;}
+.score-bar-fill{height:100%; background:var(--accent); border-radius:6px; transition:width .25s ease; width:0%;}
+.score-label{font-size:0.85rem; color:var(--muted);}
+.priority{
+  background:var(--bad-soft); border:1px solid var(--border); border-radius:10px;
+  padding:12px 14px; font-size:0.86rem; line-height:1.6; margin-bottom:16px; color:var(--text);
+}
+.priority b{color:var(--bad);}
+.priority ul{margin:6px 0 10px; padding-left:18px;}
+.priority .catbreak{font-size:0.8rem; color:var(--muted); margin:0 0 8px; line-height:1.5;}
+.priority .note{font-size:0.78rem; color:var(--muted); font-style:italic; margin:0;}
+.flag{
+  background:var(--accent-soft); border:1px solid var(--border); border-radius:10px;
+  padding:12px 14px; font-size:0.88rem; line-height:1.5; margin-bottom:22px; color:var(--text);
+}
+.flag b{color:var(--accent);}
+.flag a{color:var(--accent);}
+.category{margin-bottom:22px;}
+.category.weakest h2{color:var(--bad);}
+.category h2{font-size:1.02rem; margin:0 0 4px; display:flex; justify-content:space-between; align-items:baseline;}
+.cat-count{font-size:0.8rem; color:var(--muted); font-weight:normal;}
+.category p.desc{margin:0 0 10px; font-size:0.85rem; color:var(--muted); line-height:1.4;}
+.item{
+  display:flex; gap:10px; align-items:flex-start; background:var(--surface); border:1px solid var(--border);
+  border-radius:10px; padding:10px 12px; margin-bottom:8px; cursor:pointer;
+}
+.item input{margin-top:3px; width:16px; height:16px; accent-color:var(--accent); flex-shrink:0;}
+.item .txt{font-size:0.92rem; line-height:1.4;}
+.item .txt .hint{display:block; font-size:0.78rem; color:var(--muted); margin-top:2px;}
+footer{margin-top:28px; font-size:0.78rem; color:var(--muted); line-height:1.5; border-top:1px solid var(--border); padding-top:14px;}
+.btnrow{display:flex; gap:10px; margin-top:10px; flex-wrap:wrap;}
+.btn{
+  background:none; border:1px solid var(--border); color:var(--muted); font-size:0.78rem;
+  padding:6px 12px; border-radius:8px; cursor:pointer; font-family:inherit;
+}
+.btn.primary{color:var(--accent); border-color:var(--accent);}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>BVLOS Waiver Readiness Tracker</h1>
+  <p class="sub">A pre-submission documentation self-assessment, built from FAA-published CONOPS and risk-assessment evaluation guidance for Part 107 waivers. Not every item applies to every operation — check only what's relevant to yours, and use the hints to see what level of detail to include.</p>
+  <p class="disclaimer">This is a self-reported documentation-completeness indicator, not an FAA readiness score or approval predictor. The percentage reflects what you've marked as documented, not verified quality or regulatory compliance. It has not been validated against any operator's internal waiver outcomes. Review by a qualified BVLOS specialist is recommended before submission.</p>
+
+  <div class="score-card">
+    <div class="score-num" id="scoreNum">0%</div>
+    <div style="flex:1; min-width:160px;">
+      <div class="score-bar-track"><div class="score-bar-fill" id="scoreBar"></div></div>
+      <div class="score-label" id="scoreLabel">Not started</div>
+    </div>
+  </div>
+
+  <div class="priority" id="priorityPanel"></div>
+
+  <div class="flag"><b>Why this matters:</b> the FAA's <a href="https://www.faa.gov/uas/commercial_operators/part_107_waivers/waiver_trend_analysis" target="_blank" rel="noopener noreferrer">waiver trend analysis</a> states that many Part 107 waiver applications are brief — two sentences or less — and don't give reviewers enough detail to assess risk; this is noted among the applications that did not receive approval. Checking a box here isn't the bar — the bar is whether your answer for that item is specific enough for an evaluator to judge, not just present.</div>
+
+  <div id="categories"></div>
+
+  <div class="btnrow">
+    <button class="btn" id="resetBtn">Reset checklist</button>
+    <button class="btn primary" id="exportBtn">Export summary (.txt)</button>
+  </div>
+
+  <footer>
+    Built from the FAA's "Part 107 Waiver Section Specific Evaluation Information" guidance, the Waiver Safety Explanation Guidelines (WSEG), and Advisory Circular 107-2A. Masking/shadowing is treated in that guidance as a strategic risk mitigation, not an alternate means of detecting and avoiding other aircraft — this tool reflects that distinction rather than presenting DAA, visual observers, and shielding as interchangeable options. This checklist does not guarantee application completeness and does not predict FAA approval. It is an independent project and is not affiliated with, endorsed by, or provided by any drone company.
+  </footer>
+</div>
+
+<script>
+const DATA = [
+  {
+    id: "pilot",
+    title: "Pilot certification & experience",
+    desc: "Helps establish that the remote PIC can be trusted with reduced visual oversight.",
+    items: [
+      ["cert", "Remote pilot certificate number and currency confirmed", "List the certificate number, issue date, and most recent recurrent training date so a reviewer can verify currency without asking."],
+      ["hours", "Logged flight hours relevant to the proposed operation type", "Where available, note hours in the specific environment (over water, at altitude, at night) — these carry more weight than total hours logged."],
+      ["prior107", "Record of prior Part 107-compliant flights at or near the site", "Where applicable, include this — it's a bonus for a first-time applicant, not a requirement."]
+    ]
+  },
+  {
+    id: "conops",
+    title: "Concept of Operations (CONOPS)",
+    desc: "FAA guidance is explicit that a CONOPS needs a detailed description, not a one-line summary.",
+    items: [
+      ["description", "Full written description of the proposed operation, procedures, and operational limitations", "Write a full paragraph, not a sentence — thin CONOPS answers are the gap the FAA's own trend data points to most often."],
+      ["routes", "Flight routes pre-programmed with waypoints, altitude, and speed, where applicable", "If the operation follows a fixed or repeatable path, list waypoints, altitude, and speed. For a more flexible operation, describe how the flight area is bounded instead."],
+      ["airspace", "Local airspace classification and any required authorizations noted, where applicable", "Note the airspace classification, and include LAANC status or a controlled-airspace authorization if your site needs one — not every site does."],
+      ["telemetry", "Live telemetry monitoring plan described (what's watched, by whom)", "Name the specific tool or dashboard used to monitor the flight, and who is responsible for watching it in real time."]
+    ]
+  },
+  {
+    id: "risk",
+    title: "Hazard & Risk Assessment",
+    desc: "The core of what an FAA evaluator reviews: each hazard's severity and likelihood, before and after mitigation.",
+    items: [
+      ["hazards", "Each hazard listed individually, not grouped as general risk", "Name specific failure modes — lost link, GPS drift, battery failure, bird strike — rather than a general 'risks exist' statement."],
+      ["severity", "Severity and likelihood rated for each hazard, before mitigation is applied", "Rate severity and likelihood per hazard as a separate line, not as one blended risk rating."],
+      ["detection", "Detection method specified, where applicable: a named DAA system with a performance standard, or visual observers with distance/timing worked out", "Use whichever approach applies to your operation — DAA and visual observers are not interchangeable, and masking/shadowing is a mitigation, not a detection method."],
+      ["mitigation", "Each mitigation tied to the specific hazard it reduces", "For each hazard, state the specific mitigation and how it reduces that hazard's severity or likelihood — not a generic list of safety measures."],
+      ["residual", "Residual risk stated after mitigations are applied", "State the risk that remains after mitigation, per hazard where possible."],
+      ["contingency", "Contingency and lost-link procedures written out step by step", "Write these as explicit trigger-to-action steps — 'we will land safely' is not a procedure."]
+    ]
+  },
+  {
+    id: "docs",
+    title: "Documentation & procedures",
+    desc: "Not required under Part 107, but FAA guidance notes these are viewed positively and help substantiate your mitigations.",
+    items: [
+      ["maintenance", "Preventative maintenance schedule and logs referenced, where you have one", "Not required, but referencing a maintenance schedule signals a stronger commitment to safety."],
+      ["flightlogs", "Flight log format and retention policy described", "State how long logs are kept and who can produce them on request."],
+      ["training", "Training and recurrency plan for all remote pilots on the operation", "Where more than one pilot will fly this waiver, describe the training and recurrency plan for each."]
+    ]
+  }
+];
+
+const VALID_IDS = new Set();
+DATA.forEach(cat => cat.items.forEach(([id]) => VALID_IDS.add(id)));
+
+const STORE_KEY = "bvlos_tracker_v4";
+let state = {};
+try {
+  const raw = localStorage.getItem(STORE_KEY);
+  if (raw) {
+    const parsed = JSON.parse(raw);
+    // Keep only known checklist ids — stale or unrelated keys cannot affect the count.
+    Object.keys(parsed).forEach(k => { if (VALID_IDS.has(k)) state[k] = !!parsed[k]; });
+  }
+} catch(e) { state = {}; }
+
+function save() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch(e) {}
+}
+
+function totalItems() {
+  return DATA.reduce((n, c) => n + c.items.length, 0);
+}
+function checkedCount() {
+  let c = 0;
+  DATA.forEach(cat => cat.items.forEach(([id]) => { if (state[id]) c++; }));
+  return c;
+}
+
+function render() {
+  const container = document.getElementById("categories");
+  container.innerHTML = "";
+  DATA.forEach(cat => {
+    const catChecked = cat.items.filter(i => state[i[0]]).length;
+    const sec = document.createElement("div");
+    sec.className = "category";
+    sec.dataset.catId = cat.id;
+    sec.innerHTML = `<h2>${cat.title} <span class="cat-count">${catChecked}/${cat.items.length}</span></h2><p class="desc">${cat.desc}</p>`;
+    cat.items.forEach(([id, label, hint]) => {
+      const row = document.createElement("label");
+      row.className = "item";
+      row.innerHTML = `<input type="checkbox" data-id="${id}" ${state[id] ? "checked" : ""}/><span class="txt">${label}<span class="hint">${hint}</span></span>`;
+      sec.appendChild(row);
+    });
+    container.appendChild(sec);
+  });
+  container.querySelectorAll("input[type=checkbox]").forEach(cb => {
+    cb.addEventListener("change", e => {
+      const id = e.target.dataset.id;
+      if (!VALID_IDS.has(id)) return;
+      state[id] = e.target.checked;
+      save();
+      updateScore();
+      render(); // keep per-category counts and weakest highlighting in sync
+    });
+  });
+  updateScore();
+}
+
+function catStats() {
+  return DATA.map(cat => {
+    const checked = cat.items.filter(i => state[i[0]]).length;
+    return { cat, checked, total: cat.items.length, ratio: checked / cat.items.length, outstanding: cat.items.length - checked };
+  });
+}
+
+function allOutstandingInOrder() {
+  const out = [];
+  DATA.forEach(cat => cat.items.forEach(([id, label]) => {
+    if (!state[id]) out.push(`${label} (${cat.title})`);
+  }));
+  return out;
+}
+
+function updateScore() {
+  const total = totalItems();
+  const checked = checkedCount();
+  const pct = total ? Math.round((checked / total) * 100) : 0;
+  document.getElementById("scoreNum").textContent = pct + "%";
+  document.getElementById("scoreBar").style.width = pct + "%";
+
+  let label = "Not started";
+  if (pct === 100) label = "All listed information areas have been marked as documented. Specialist review is still recommended.";
+  else if (pct >= 70) label = "Most information areas are marked as documented — review the remaining gaps below.";
+  else if (pct >= 35) label = "About half of the information areas are marked as documented — several gaps remain.";
+  else if (pct > 0) label = "Early stage — most information areas are not yet marked as documented.";
+  document.getElementById("scoreLabel").textContent = `${checked}/${total} items — ${label}`;
+
+  document.querySelectorAll(".category").forEach(el => el.classList.remove("weakest"));
+  const panel = document.getElementById("priorityPanel");
+  const stats = catStats();
+
+  // Category-wise breakdown is always visible, including at 0%.
+  const breakdown = stats.map(s => `${s.cat.title}: ${s.outstanding} outstanding of ${s.total}`).join(" · ");
+
+  const minRatio = Math.min(...stats.map(s => s.ratio));
+
+  if (minRatio === 1) {
+    panel.innerHTML = `<div class="catbreak">${breakdown}</div><p class="note">No outstanding items in any category.</p>`;
+    panel.style.display = "block";
+    return;
+  }
+
+  const weakest = stats.filter(s => s.ratio === minRatio);
+  weakest.forEach(s => {
+    const el = document.querySelector(`.category[data-cat-id="${s.cat.id}"]`);
+    if (el) el.classList.add("weakest");
+  });
+  const weakestLabel = weakest.length > 1
+    ? `Weakest categories (tied): ${weakest.map(s => s.cat.title).join(", ")}`
+    : `Weakest category: ${weakest[0].cat.title}`;
+
+  const threeItems = allOutstandingInOrder().slice(0, 3);
+
+  panel.innerHTML = `
+    <div class="catbreak">${breakdown}</div>
+    <b>${weakestLabel}</b>
+    <p class="note" style="margin:4px 0 8px;">Identified separately from the list below — this is the category with the lowest share of items marked documented.</p>
+    <b>Three Outstanding Items to Review</b><ul>${threeItems.map(g => `<li>${g}</li>`).join("")}</ul>
+    <p class="note">These are documentation gaps you've flagged yourself, not necessarily the biggest, highest-risk, or most critical ones, and not confirmed regulatory violations.</p>
+  `;
+  panel.style.display = "block";
+}
+
+function buildReport() {
+  const total = totalItems();
+  const checked = checkedCount();
+  const pct = total ? Math.round((checked / total) * 100) : 0;
+  const stats = catStats();
+  const completed = [];
+  const outstanding = [];
+  DATA.forEach(cat => {
+    cat.items.forEach(([id, label]) => {
+      const line = `- ${label} (${cat.title})`;
+      if (state[id]) completed.push(line); else outstanding.push(line);
+    });
+  });
+
+  const lines = [];
+  lines.push("BVLOS Waiver Readiness Tracker — Self-Assessment Summary");
+  lines.push(`Generated: ${new Date().toString()}`);
+  lines.push("");
+  lines.push(`OVERALL DOCUMENTATION COVERAGE: ${pct}% (${checked} of ${total} items marked as documented)`);
+  lines.push("");
+  lines.push("CATEGORY BREAKDOWN:");
+  stats.forEach(s => lines.push(`- ${s.cat.title}: ${s.checked}/${s.total} documented`));
+  lines.push("");
+  lines.push("COMPLETED ITEMS:");
+  lines.push(completed.length ? completed.join("\n") : "(none marked yet)");
+  lines.push("");
+  lines.push("OUTSTANDING ITEMS:");
+  lines.push(outstanding.length ? outstanding.join("\n") : "(none — all items marked as documented)");
+  lines.push("");
+  lines.push("NOTE: This is a self-reported documentation-completeness assessment, not a regulatory review.");
+  lines.push("Checking an item means you believe it is documented in your application — this tool does not verify accuracy, completeness, or regulatory compliance.");
+  lines.push("");
+  lines.push("Review by a qualified BVLOS specialist is recommended before submission.");
+  return lines.join("\n");
+}
+
+document.getElementById("resetBtn").addEventListener("click", () => {
+  state = {};
+  save();
+  render();
+});
+
+document.getElementById("exportBtn").addEventListener("click", () => {
+  const text = buildReport();
+  const blob = new Blob([text], { type: "text/plain" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "bvlos-readiness-summary.txt";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+
+render();
+</script>
+</body>
+</html>
